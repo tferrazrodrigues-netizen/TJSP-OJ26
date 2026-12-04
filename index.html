@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b33">
+<title>Painel TJSP 90 Dias</title>
+<meta name="description" content="Cronograma de 90 dias para Oficial de Justiça do TJSP">
+<meta name="application-name" content="TJSP 90">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TJSP 90">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f1b33'/%3E%3Cpath d='M50 18 22 32h56z' fill='%235b9dff'/%3E%3Cpath d='M28 38h8v30h-8zM46 38h8v30h-8zM64 38h8v30h-8z' fill='%23fff'/%3E%3Crect x='20' y='72' width='60' height='8' rx='2' fill='%233cc48d'/%3E%3C/svg%3E">
+<link rel="manifest" id="manifestLink">
+<link rel="apple-touch-icon" id="appleIcon">
+<style>
+:root{
+  --bg:#eef1f5;--card:#ffffff;--ink:#14213d;--muted:#5b6b82;--line:#d8dee8;
+  --navy:#0f1b33;--navy2:#1d3461;--accent:#2f6fde;--ok:#1f9d6b;--late:#d0453f;--good:#15803d;--goodbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;
+  --chip:#e8edf5;--soft:#f5f7fa;--shadow:0 1px 3px rgba(15,27,51,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1220;--card:#131c2e;--ink:#e6ebf3;--muted:#93a1b8;--line:#25314a;
+    --navy:#0a1222;--navy2:#16233f;--accent:#6aa0ff;--ok:#3cc48d;--late:#ef6a64;--good:#4ade80;--goodbg:#12301f;--warn:#fbbf24;--warnbg:#3a2a0c;--bad:#f87171;--badbg:#3b1515;
+    --chip:#1c2740;--soft:#0f1829;--shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220;--card:#131c2e;--ink:#e6ebf3;--muted:#93a1b8;--line:#25314a;
+  --navy:#0a1222;--navy2:#16233f;--accent:#6aa0ff;--ok:#3cc48d;--late:#ef6a64;--good:#4ade80;--goodbg:#12301f;--warn:#fbbf24;--warnbg:#3a2a0c;--bad:#f87171;--badbg:#3b1515;
+  --chip:#1c2740;--soft:#0f1829;--shadow:none;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 12px}
+
+/* Cabeçalho */
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:18px;margin:0;letter-spacing:.2px}
+.sub{font-size:12px;opacity:.75;margin-top:2px}
+.count{text-align:right;flex-shrink:0}
+.count b{font-size:22px;display:block;line-height:1}
+.count span{font-size:11px;opacity:.75}
+.bar{height:8px;background:rgba(255,255,255,.18);border-radius:99px;margin:12px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5b9dff,#3cc48d);border-radius:99px;transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:rgba(255,255,255,.08);border-radius:10px;padding:7px 8px;text-align:center}
+.stat b{display:block;font-size:16px}
+.stat span{font-size:11px;opacity:.75}
+
+/* Barra de ferramentas */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.fbtn{flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.actions{display:flex;gap:8px;margin-top:8px}
+.abtn{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 8px;font-size:13px;font-weight:600;cursor:pointer}
+.abtn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Configurações */
+details.cfg{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;box-shadow:var(--shadow)}
+details.cfg summary{padding:12px 14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+details.cfg summary::-webkit-details-marker{display:none}
+details.cfg summary::after{content:"▾";color:var(--muted)}
+details.cfg[open] summary::after{content:"▴"}
+.cfgin{padding:0 14px 14px;display:grid;gap:12px}
+.cfgin label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.cfgin input[type=date]{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:8px 10px;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.danger{color:var(--late)!important}
+
+/* Cards */
+.list{display:grid;gap:10px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.card.today{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+.card.full{opacity:.82}
+.ch{display:flex;align-items:center;gap:10px;width:100%;padding:12px;background:none;border:0;text-align:left;cursor:pointer}
+.dn{flex-shrink:0;width:52px;text-align:center}
+.dn b{display:block;font-size:20px;line-height:1}
+.dn span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.chm{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:99px;padding:3px 9px;font-size:12px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);flex-shrink:0}
+.chip .ok{text-decoration:line-through;opacity:.6}
+.meta{font-size:11.5px;color:var(--muted);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap}
+.meta .t{color:var(--accent);font-weight:700}
+.meta .l{color:var(--late);font-weight:600}
+.st{flex-shrink:0;display:flex;align-items:center;gap:6px}
+.dots{display:flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--line)}
+.dots i.on{background:var(--ok);border-color:var(--ok)}
+.car{color:var(--muted);font-size:12px;transition:transform .2s}
+.card.open .car{transform:rotate(180deg)}
+.cb{display:none;border-top:1px solid var(--line);padding:4px 12px 12px}
+.card.open .cb{display:block}
+
+/* Blocos */
+.blk{border-left:4px solid var(--c);background:var(--soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.bh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bn{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--c)}
+.bs{font-size:13px;font-weight:700}
+.bt{margin:6px 0 2px;font-size:14px}
+.ba{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.ck{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 10px;font-size:13px;cursor:pointer;user-select:none}
+.ck input{width:18px;height:18px;margin:0;accent-color:var(--ok);flex-shrink:0}
+.ck.main{font-weight:700}
+.ck.done{border-color:var(--ok);color:var(--ok)}
+.ck.late{border-color:var(--late);color:var(--late);font-weight:600}
+.ck small{color:var(--muted);font-weight:400}
+.ck.late small{color:var(--late)}
+.nbtn{margin-top:8px;background:none;border:0;padding:4px 0;font-size:13px;color:var(--accent);cursor:pointer}
+textarea.note{display:block;width:100%;min-height:68px;margin-top:6px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 10px;font-size:14px;resize:vertical}
+textarea.note:focus{outline:2px solid var(--accent);border-color:transparent}
+.saved{font-size:11px;color:var(--ok);margin-top:3px;min-height:14px}
+.tip{margin-top:10px;font-size:12.5px;color:var(--muted);background:var(--chip);border-radius:9px;padding:8px 10px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+
+/* Faixas de desempenho */
+.pb{display:inline-flex;align-items:center;gap:3px;border-radius:99px;padding:1px 7px;font-size:11px;font-weight:700;font-style:normal;white-space:nowrap}
+.pb.good{background:var(--goodbg);color:var(--good)}
+.pb.warn{background:var(--warnbg);color:var(--warn)}
+.pb.bad{background:var(--badbg);color:var(--bad)}
+.pb.noq{background:var(--chip);color:var(--warn);border:1px dashed var(--warn)}
+.bh .pb{margin-left:auto}
+.blk.lv-good{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 35%,transparent)}
+.blk.lv-warn{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warn) 45%,transparent)}
+.blk.lv-bad{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 45%,transparent)}
+.blk.dim{opacity:.45}
+.noqmsg{margin-top:8px;font-size:12px;color:var(--warn);background:var(--warnbg);border-radius:8px;padding:6px 9px}
+.chip .pb{margin-left:2px;padding:0 5px;font-size:10.5px}
+.stat.wide{grid-column:1/-1;text-align:left;padding:9px 11px}
+.stat .lvl{border-radius:6px;padding:0 6px}
+.stat .lvl.good{background:#16a34a}.stat .lvl.warn{background:#d97706}.stat .lvl.bad{background:#dc2626}
+.pace{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pace b{font-size:14px}
+.pace .tag{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px;background:rgba(255,255,255,.15)}
+.pace .tag.good{background:#16a34a}.pace .tag.warn{background:#d97706}.pace .tag.bad{background:#dc2626}
+.pbar{position:relative;height:7px;border-radius:99px;background:rgba(255,255,255,.18);margin:7px 0 5px}
+.pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#5b9dff}
+.pbar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;border-radius:2px}
+.pnote{font-size:11px;opacity:.85;line-height:1.4}
+.pnote b{display:inline;font-size:inherit}
+.pace b{display:inline}
+.fsep{width:1px;flex-shrink:0;background:var(--line);margin:4px 2px}
+.fbtn.f-bad.on{background:var(--bad);border-color:var(--bad)}
+.fbtn.f-warn.on{background:var(--warn);border-color:var(--warn)}
+.fbtn.f-good.on{background:var(--good);border-color:var(--good)}
+.subrow{display:flex;gap:8px;margin-top:8px}
+.subrow select{flex:1;min-width:0;height:40px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:14px;color:var(--ink)}
+.subrow .abtn{flex:0 0 auto}
+.subj{display:grid;gap:6px;padding:0 14px 14px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;border:1px solid var(--line);background:var(--soft);border-left:4px solid var(--c);border-radius:9px;padding:8px 10px;cursor:pointer;text-align:left;width:100%}
+.srow .sn{font-weight:600;font-size:13.5px}
+.srow .sd{grid-column:1/-1;font-size:11.5px;color:var(--muted)}
+.legend{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+
+/* Desempenho */
+.perf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.perf label{display:grid;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600}
+.perf input{width:100%;min-width:0;height:42px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:0 10px;font-size:16px;text-align:center}
+.perf input:focus,textarea.note:focus{outline:2px solid var(--accent);border-color:transparent}
+.perf input.bad{border-color:var(--late);color:var(--late)}
+.prate{font-size:12px;color:var(--muted);margin-top:6px;min-height:16px}
+.prate b{color:var(--ink)}
+.prate .w{color:var(--late);font-weight:600}
+.nlbl{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:10px}
+textarea.note{min-height:52px;margin-top:4px;font-size:16px}
+.stat b{font-size:15px}
+.fbtn .n{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--late);color:#fff;font-size:11px;font-weight:700;text-align:center}
+.fbtn .n:empty{display:none}
+.installBox{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.installBox b{color:var(--ink)}
+.ch{min-height:64px}
+.ck{min-height:40px}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Oficial de Justiça · TJSP</h1>
+        <div class="sub">Cronograma de 90 dias · Prova em 14/03/2027</div>
+      </div>
+      <div class="count"><b id="cdDays">–</b><span>dias p/ prova</span></div>
+    </div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="stats">
+      <div class="stat"><b id="sDays">0/90</b><span>dias completos</span></div>
+      <div class="stat"><b id="sBlocks">0/180</b><span>blocos</span></div>
+      <div class="stat"><b id="sHours">0 h</b><span>horas estudadas</span></div>
+      <div class="stat"><b id="sQ">0</b><span>questões feitas</span></div>
+      <div class="stat"><b id="sA">0</b><span>acertos</span></div>
+      <div class="stat"><b><span id="sPct" class="lvl">–</span></b><span>taxa de acerto</span></div>
+      <div class="stat wide" id="paceBox">
+        <div class="pace"><b>Ritmo do cronograma</b><span class="tag" id="paceTag">–</span></div>
+        <div class="pbar"><i id="paceDone"></i><u id="paceMark"></u></div>
+        <div class="pnote" id="paceNote">Defina a data de início (Dia 1) nas configurações para medir o ritmo.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="tools">
+  <div class="wrap">
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-f="all">Todos</button>
+      <button class="fbtn" data-f="pend">Pendentes</button>
+      <button class="fbtn" data-f="done">Concluídos</button>
+      <span class="fsep"></span>
+      <button class="fbtn f-bad" data-f="bad">🔴 Ruim</button>
+      <button class="fbtn f-warn" data-f="warn">🟠 Atenção</button>
+      <button class="fbtn" data-f="weak">🔴🟠 Ruim + Atenção</button>
+      <button class="fbtn f-good" data-f="good">🟢 Bom</button>
+      <button class="fbtn" data-f="noq">⚠️ Sem questões<span class="n" id="sNoQ"></span></button>
+      <span class="fsep"></span>
+      <button class="fbtn" data-f="rev">Revisões vencidas<span class="n" id="sRev"></span></button>
+      <button class="fbtn" data-f="notes">Com anotações</button>
+    </div>
+    <div class="subrow">
+      <select id="subjSel" aria-label="Filtrar por matéria"><option value="">📚 Todas as matérias</option></select>
+    </div>
+    <div class="actions">
+      <button class="abtn pri" id="btnGo">▶ Continuar de onde parei</button>
+      <button class="abtn" id="btnToday">Hoje</button>
+      <button class="abtn" id="btnCollapse" aria-label="Recolher todos">⤒ Recolher</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <details class="cfg" id="cfg">
+    <summary>⚙️ Configurações, app e backup</summary>
+    <div class="cfgin">
+      <button class="abtn pri" id="btnInstall">📲 Instalar como app</button>
+      <div class="installBox" id="installBox" hidden></div>
+      <label class="f">Data de início do cronograma (Dia 1)
+        <input type="date" id="startDate">
+      </label>
+      <p class="hint">Com a data definida, cada dia mostra sua data e as revisões (Rev. 1 = +15 dias, Rev. 2 = +30 dias do primeiro estudo) avisam quando vencem.</p>
+      <div class="grid2">
+        <button class="abtn" id="btnExport">⬇ Exportar backup</button>
+        <button class="abtn" id="btnCopy">📋 Copiar backup</button>
+        <button class="abtn" id="btnImport">⬆ Importar arquivo</button>
+        <button class="abtn" id="btnPaste">📥 Colar backup</button>
+      </div>
+      <input type="file" id="fileIn" accept=".json,application/json" hidden>
+      <div class="grid2">
+        <button class="abtn" id="btnTheme">🌓 Tema: automático</button>
+        <button class="abtn danger" id="btnReset">Zerar progresso</button>
+      </div>
+      <p class="hint" id="lastSave">Ainda não salvo.</p>
+    </div>
+  </details>
+
+  <details class="cfg" id="subjBox">
+    <summary>📊 Desempenho por matéria</summary>
+    <div class="subj">
+      <div class="legend"><span class="pb good">Bom ≥ 85%</span><span class="pb warn">Atenção 70–84,9%</span><span class="pb bad">Ruim &lt; 70%</span></div>
+      <div id="subjList"></div>
+      <p class="hint">Toque numa matéria para ver só os blocos dela.</p>
+    </div>
+  </details>
+
+  <div class="list" id="list"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Matérias ===== */
+const SUBJ = {
+  CPC:["Direito Processual Civil","Proc. Civil","#2f6fde"],
+  CPP:["Direito Processual Penal","Proc. Penal","#7a4fd6"],
+  PEN:["Direito Penal","Penal","#c0392b"],
+  CIV:["Direito Civil","Civil","#16a085"],
+  CON:["Direito Constitucional","Constitucional","#b7791f"],
+  ADM:["Direito Administrativo","Administrativo","#8e5a2b"],
+  LEG:["Legislação Especial","Leg. Especial","#d35400"],
+  LP:["Língua Portuguesa","Português","#2c7a7b"],
+  MAT:["Matemática e Raciocínio Lógico","Mat./RLM","#5a67d8"],
+  INF:["Informática","Informática","#3182ce"],
+  ATU:["Atualidades","Atualidades","#718096"],
+  PCD:["Estatuto da Pessoa com Deficiência (PCD)","PCD","#9f7aea"],
+  REV:["Revisão Programada","Revisão","#64748b"],
+  QST:["Questões + Caderno de Erros","Questões","#64748b"],
+  SIM:["Simulado","Simulado","#c05621"],
+  COR:["Correção Estratégica","Correção","#64748b"],
+  RF1:["Revisão Final – Blocos I e III","Rev. Final I/III","#1e3a8a"],
+  RF2:["Revisão Final – Bloco II","Rev. Final II","#1e3a8a"]
+};
+const NO_REV = ["REV","QST","SIM","COR","RF1","RF2"];
+
+/* ===== Cronograma oficial: [matéria B1, conteúdo B1, matéria B2, conteúdo B2] ===== */
+const D = [
+/*1*/ ["CPC","CPC: normas fundamentais do processo civil — arts. 1º a 11.","LP","Análise, compreensão e interpretação de textos verbais, não verbais, literários e não literários."],
+/*2*/ ["PEN","CP: aplicação da lei penal — arts. 1º a 12.","MAT","Operações com números reais."],
+/*3*/ ["CPP","CPP: ação penal — arts. 24 a 42.","INF","MS-Windows 10 ou superior: pastas, diretórios, arquivos, atalhos, área de trabalho e interação com aplicativos do Microsoft-365."],
+/*4*/ ["LEG","Lei nº 6.830/1980 (Execução fiscal) — arts. 1º, 2º, 7º, 8º, 11 e 37.","CON","CF: princípios fundamentais — arts. 1º a 4º."],
+/*5*/ ["CIV","CC: pessoas naturais — arts. 1º a 25.","ADM","Estatuto dos Funcionários Públicos Civis de SP (Lei nº 10.261/1968) — arts. 1º, 3º e 4º."],
+/*6*/ ["CPC","CPC: jurisdição nacional, cooperação internacional e ação — arts. 13 a 18, 21 a 27 e 36.","ATU","Fatos políticos, econômicos, sociais e culturais nacionais divulgados a partir do período indicado no edital vigente."],
+/*7*/ ["REV","Revise os temas dos últimos 6 dias, refazendo marcações, artigos e resumos rápidos da semana 1.","QST","Questões Vunesp dos temas da semana; registre os erros por assunto para revisar no próximo ciclo."],
+/*8*/ ["PEN","CP: ação penal — arts. 100 a 106.","LP","Informações literais e inferências possíveis."],
+/*9*/ ["CPP","CPP: extinção da punibilidade, ação civil, competência e incompatibilidades/impedimentos — arts. 61 a 74 e 112.","MAT","Mínimo múltiplo comum e máximo divisor comum."],
+/*10*/["LEG","Resolução CNJ nº 354/2020 — arts. 1º e 8º a 10.","INF","MS-Windows: área de transferência, manipulação de arquivos e pastas, uso dos menus, programas e aplicativos."],
+/*11*/["CON","CF: direitos e deveres individuais e coletivos — art. 5º.","CIV","CC: pessoas jurídicas — arts. 40 a 45 e 49 a 50."],
+/*12*/["CPC","CPC: competência — arts. 42 a 53.","ADM","Lei nº 10.261/1968: provimento, formas de nomeação e concurso público — arts. 11, 13 e 14."],
+/*13*/["CPP","CPP: medidas assecuratórias — arts. 125 a 131.","PCD","Lei nº 13.146/2015 — arts. 1º a 13."],
+/*14*/["REV","Revise os temas dos dias 8 a 13, com foco em lei seca e questões.","QST","Refaça questões erradas dos dias 1 a 13 e separe os pontos que ainda precisam de reforço."],
+/*15*/["PEN","CP: extinção da punibilidade e crimes contra a vida — arts. 107 a 121.","LP","Ponto de vista do autor."],
+/*16*/["CPC","CPC: incompetência, conflito de competência e sujeitos do processo — arts. 64 a 66 e 70 a 85.","MAT","Razão e proporção."],
+/*17*/["CPP","CPP: prova e interrogatório — arts. 156 e 185.","INF","MS-Word: estrutura básica dos documentos, edição e formatação de textos."],
+/*18*/["LEG","Lei nº 11.608/2003 — leitura integral: taxa judiciária, custas e despesas processuais.","CON","CF: direitos sociais — arts. 6º a 11."],
+/*19*/["CIV","CC: associações, fundações e domicílio — arts. 53, 62 e 70 a 78.","ADM","Lei nº 10.261/1968: direitos, vantagens e disposições do cargo — arts. 46, 47, 57, 78, 110 e 120."],
+/*20*/["CPC","CPC: gratuidade da justiça e sucessão das partes/procuradores — arts. 98 a 102 e 110 a 111.","ATU","Fatos políticos, econômicos, sociais e culturais internacionais divulgados a partir do período indicado no edital vigente."],
+/*21*/["REV","Revise os temas dos dias 15 a 20, com foco em artigos mais cobrados.","QST","Bloco de questões de português, CPC, CPP, penal e atualidades."],
+/*22*/["PEN","CP: lesão corporal, violação de domicílio e violação de segredo — arts. 129, 150 e 154.","LP","Estruturação do texto: relações entre ideias e recursos de coesão."],
+/*23*/["CPP","CPP: testemunhas e busca e apreensão — arts. 202 a 204, 218 a 225 e 240 a 250.","MAT","Porcentagem."],
+/*24*/["CPC","CPC: intervenção de terceiros — arts. 125 a 135.","INF","MS-Word: cabeçalhos, parágrafos, fontes, colunas, marcadores simbólicos e numéricos."],
+/*25*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. I, arts. 1º a 4º; Cap. III, Seção III, art. 33.","CON","CF: nacionalidade, direitos políticos e organização político-administrativa — arts. 12 a 16 e 18."],
+/*26*/["CIV","CC: bens — arts. 79 a 103.","ADM","Lei nº 10.261/1968: adicional por tempo de serviço e férias — arts. 127 e 176."],
+/*27*/["CPC","CPC: poderes, deveres e responsabilidade do juiz; auxiliares da justiça — arts. 139 a 143, 149 a 155 e 159 a 161.","PCD","Lei nº 13.146/2015 — arts. 34 a 38."],
+/*28*/["REV","Revise os temas dos dias 22 a 27, priorizando lei seca.","QST","Questões Vunesp dos assuntos da semana; atualize o caderno de erros."],
+/*29*/["PEN","CP: falsidade documental e uso de documento falso — arts. 293 a 305.","LP","Significação contextual de palavras e expressões."],
+/*30*/["CPP","CPP: auxiliares da justiça — art. 274.","MAT","Regra de três simples e composta."],
+/*31*/["CPC","CPC: Ministério Público, Advocacia Pública, Defensoria Pública e atos processuais — arts. 176 a 199.","INF","MS-Word: tabelas, impressão, controle de quebras e numeração de páginas."],
+/*32*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. III, Seção V, arts. 47 e 49; Seção XI, arts. 105 a 110.","CON","CF: administração pública — art. 37."],
+/*33*/["CIV","CC: representação e defeitos do negócio jurídico — arts. 115 a 120 e 138 a 159.","ADM","Lei nº 10.261/1968: deveres, proibições e penas disciplinares — arts. 241 a 243 e 251."],
+/*34*/["CPC","CPC: pronunciamentos do juiz, atos processuais e prazos — arts. 203 a 235.","ATU","Economia, sociedade, meio ambiente, tecnologia, segurança pública e temas relevantes para a prova."],
+/*35*/["REV","Revise os temas dos dias 29 a 34, com ênfase em artigos longos e prazos.","QST","Questões de CPC, penal, português, matemática e informática."],
+/*36*/["PEN","CP: falsa identidade, uso de documento de identidade alheio e fraude em certames de interesse público — arts. 307, 308 e 311-A.","LP","Sinônimos e antônimos."],
+/*37*/["CPP","CPP: prisão, medidas cautelares e liberdade provisória — arts. 283 a 303.","MAT","Média aritmética simples e ponderada."],
+/*38*/["CPC","CPC: comunicação dos atos processuais, cartas e citações — arts. 236 a 259.","INF","MS-Word: legendas, índices, inserção de objetos, campos predefinidos e caixas de texto."],
+/*39*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. IV, Seção III, art. 196, inciso XX; Seção IV, art. 282, § 1º.","CON","CF: servidores públicos — arts. 38 a 41."],
+/*40*/["CIV","CC: invalidade do negócio jurídico, atos ilícitos e prescrição — arts. 166 a 201.","ADM","Lei nº 10.261/1968: revisão geral dos arts. 1º, 3º, 4º, 11, 13, 14, 46, 47, 57, 78, 110, 120, 127, 176, 241 a 243 e 251."],
+/*41*/["CPC","CPC: intimações — arts. 269 a 275.","PCD","Lei nº 13.146/2015 — arts. 79 a 87."],
+/*42*/["REV","Revise os temas dos dias 36 a 41, com foco em provas anteriores.","QST","Bloco de questões cronometrado; corrija por assunto."],
+/*43*/["PEN","CP: crimes praticados por funcionário público contra a administração em geral — arts. 312 a 317.","LP","Sentido próprio e figurado das palavras."],
+/*44*/["CPP","CPP: citações, intimações e atos de comunicação — arts. 351 a 363 e 370 a 372.","MAT","Juros simples."],
+/*45*/["CPC","CPC: prova testemunhal — arts. 447 a 449 e 453 a 454.","INF","MS-Excel: estrutura básica das planilhas; células, linhas, colunas, pastas e gráficos."],
+/*46*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. IV, Seção VI, arts. 310 e 315; Seção XII, art. 410.","CON","CF: Poder Judiciário — arts. 92 a 99."],
+/*47*/["CIV","CC: prova, mandato e representação convencional — arts. 212 a 215 e 653 a 666.","ADM","Lei nº 8.429/1992 (Improbidade Administrativa) — arts. 9º e 13."],
+/*48*/["CPP","CPP: procedimento comum e procedimento do júri — arts. 396 a 396-A e 406.","ATU","Revisão dos fatos a partir do período indicado no edital vigente, com foco em política, economia e sociedade."],
+/*49*/["REV","Revise os temas dos dias 43 a 48, com marcação dos artigos mais importantes.","QST","Questões de direito penal, CPP, CPC, constitucional e informática."],
+/*50*/["PEN","CP: prevaricação, condescendência criminosa, advocacia administrativa, abandono de função, resistência, desobediência e desacato — arts. 319 a 333.","LP","Classes de palavras: substantivo, adjetivo, artigo, numeral e pronome."],
+/*51*/["CPC","CPC: coisa julgada e cumprimento de sentença de alimentos — arts. 502 e 528.","MAT","Equação do 1º e 2º graus."],
+/*52*/["CPP","CPP: procedimento do júri — arts. 436 a 446 e 485 a 487.","INF","MS-Excel: elaboração de tabelas e gráficos e uso de fórmulas."],
+/*53*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. IV, Seção XIII, arts. 436 e 436-A.","CON","CF: Tribunal de Justiça, Ministério Público e Defensoria Pública — arts. 125, 127 e 134."],
+/*54*/["CIV","CC: prepostos, gerente, posse e detenção — arts. 1.169 a 1.173 e 1.196 a 1.203.","LP","Classes de palavras: verbo, advérbio, preposição e conjunção."],
+/*55*/["CPC","CPC: cumprimento de sentença contra a Fazenda Pública, obrigação de fazer/não fazer, entrega de coisa e ações possessórias — arts. 535 a 536, 538 e 554.","PCD","Estatuto da Pessoa com Deficiência: revisão dos arts. 1º a 13, 34 a 38 e 79 a 87."],
+/*56*/["REV","Revise os temas dos dias 50 a 55. Inclua os artigos do CPC desta etapa: 502, 528, 535 a 536, 538 e 554.","QST","Questões e correção dos pontos fracos antes de avançar para a parte final do edital."],
+/*57*/["PEN","CP: inutilização de edital ou sinal, subtração/inutilização de livro ou documento e crimes contra a Administração da Justiça — arts. 336, 337 e 339 a 347.","LP","Concordância verbal e nominal."],
+/*58*/["CPP","CPP: processo e julgamento dos crimes de responsabilidade dos funcionários públicos — arts. 513 a 518.","MAT","Sistema de equações do 1º grau."],
+/*59*/["CPC","CPC: ações possessórias, inventário e partilha e ações de família — arts. 560 a 563, 626 e 695.","INF","MS-Teams: chats, chamadas de áudio e vídeo, criação de grupos e trabalho em equipe."],
+/*60*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. IV, Seção XIV, arts. 439, 440 e 440-A.","CIV","CC: penhor e direitos reais de garantia — arts. 1.431 a 1.432 e 1.442."],
+/*61*/["CPP","CPP: nulidades — arts. 563 a 570.","ADM","Revisão do Estatuto dos Funcionários Públicos Civis de SP e da Lei de Improbidade Administrativa — artigos exigidos no edital."],
+/*62*/["CPC","CPC: interdição, disposições gerais da execução e responsabilidade patrimonial — arts. 751, 782 e 795.","ATU","Questões de revisão por temas nacionais e internacionais."],
+/*63*/["REV","Revise os temas dos dias 57 a 62. Reforce os pontos de maior dificuldade identificados até aqui.","SIM","Simulado parcial com dois blocos grandes; corrija com caderno de erros."],
+/*64*/["PEN","CP: exploração de prestígio e desobediência a decisão judicial sobre perda ou suspensão de direito — arts. 357 e 359.","LP","Regência verbal e nominal."],
+/*65*/["CPP","CPP: apelação — art. 593.","MAT","Relação entre grandezas: tabelas e gráficos."],
+/*66*/["CPC","CPC: execução para entrega de coisa certa — arts. 806 a 807.","INF","MS-Teams e Microsoft-365: trabalho em equipe com Word, Excel, PowerPoint, SharePoint e OneNote."],
+/*67*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. VII — arts. 994 a 1.015 (o Cap. VII está dividido nos dias 67, 74, 81 e 85).","CIV","CC: penhor, direitos reais de garantia e disposições específicas — arts. 1.444 a 1.447 e 1.451."],
+/*68*/["CPP","CPP: habeas corpus — arts. 647 a 654.","CON","Revisão integral dos arts. 1º a 16, 18, 37 a 41, 92 a 99, 125, 127 e 134 da CF."],
+/*69*/["CPC","CPC: execução por quantia certa — arts. 827 a 846.","PCD","Estatuto da Pessoa com Deficiência: revisão direcionada dos arts. 1º a 13, 34 a 38 e 79 a 87."],
+/*70*/["REV","Revise os temas dos dias 64 a 69, com foco na parte final de penal, CPP e CPC.","QST","Questões Vunesp; reescreva os erros em formato de revisão rápida."],
+/*71*/["CIV","CC: penhor de veículos e penhor legal — arts. 1.461 e 1.467 a 1.472.","LP","Colocação pronominal."],
+/*72*/["CPP","CPP: execução de medida de segurança e disposições gerais sobre os atos processuais — arts. 762 a 763 e 792.","MAT","Sistemas de medidas usuais."],
+/*73*/["CPC","CPC: avaliação dos bens penhorados — arts. 870 a 875.","INF","MS-Teams: agendamento de reuniões e gravação; OneDrive: armazenamento e compartilhamento de arquivos."],
+/*74*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. VII — arts. 1.016 a 1.035.","PEN","Revisão dos crimes contra a fé pública e contra a administração pública exigidos no edital."],
+/*75*/["CPP","CPP: contagem de prazos — arts. 798 e 798-A.","CIV","CC: tutela, curatela e disposições correlatas — arts. 1.728, 1.767 e 1.775 a 1.778."],
+/*76*/["CPC","CPC: recursos — arts. 994, 1.001 e 1.003.","ATU","Revisão de fatos nacionais e internacionais divulgados desde o período indicado no edital vigente."],
+/*77*/["REV","Revise os temas dos dias 71 a 76. Atenção especial para CPP 798 e 798-A e recursos do CPC.","QST","Questões de português, informática, matemática e direitos processuais."],
+/*78*/["CPP","Lei nº 9.099/1995 (Juizados Especiais Criminais) — arts. 1º, 2º e 60 a 62.","LP","Crase."],
+/*79*/["CPC","CPC: recursos — arts. 1.009, 1.010, 1.015 e 1.022.","MAT","Noções de geometria: forma, perímetro e área."],
+/*80*/["CPC","Lei nº 9.099/1995 (Juizados Especiais Cíveis) — arts. 8º, 9º, 18 e 19.","INF","Correio eletrônico: uso, preparo e envio de mensagens e anexação de arquivos."],
+/*81*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. VII — arts. 1.036 a 1.055.","CIV","CC: responsabilidade da herança pelo pagamento das dívidas — art. 1.997; e LINDB (Decreto-Lei nº 4.657/1942)."],
+/*82*/["CPP","Lei nº 9.099/1995 (Juizados Especiais Criminais) — arts. 66 a 68.","LP","Pontuação."],
+/*83*/["CPC","Revisão expressa da parte final do CPC: arts. 528, 535 a 536, 538, 554, 560 a 563, 626, 695, 751, 782, 795, 806 a 807, 827 a 846, 870 a 875, 994, 1.001, 1.003, 1.009, 1.010, 1.015 e 1.022.","MAT","Noções de geometria: volume, ângulo e Teorema de Pitágoras."],
+/*84*/["REV","Revise os temas dos dias 78 a 83. Faça uma checagem artigo por artigo da parte final do edital.","QST","Questões de Lei 9.099, CPC final, português e matemática."],
+/*85*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. VII — arts. 1.056 a 1.091-A.","INF","Internet: navegação, URL, links, sites, busca e impressão de páginas."],
+/*86*/["LEG","Normas Judiciais da CGJ: Tomo I, Cap. X, Seção III, arts. 1.137 a 1.139; Cap. XI, Seção VII, arts. 1.245 e 1.247.","LEG","Revisão da Lei nº 11.608/2003 e dos pontos de legislação especial mais sensíveis para oficial de justiça."],
+/*87*/["MAT","Resolução de situações-problema.","MAT","Estruturas lógicas: relações arbitrárias entre pessoas, lugares, coisas e eventos fictícios; dedução de novas informações."],
+/*88*/["MAT","Lógica de argumentação, diagramas lógicos e sequências numéricas ou figurais.","SIM","Simulado geral com tempo controlado, priorizando o peso de conhecimentos específicos."],
+/*89*/["SIM","Simulado completo com questões de todos os blocos: português, específicos, atualidades e PCD, matemática/RLM e informática.","COR","Corrija por matéria, identifique erros recorrentes e monte a revisão de véspera."],
+/*90*/["RF1","Revisão final de língua portuguesa, atualidades e PCD, matemática/raciocínio lógico e informática.","RF2","Revisão final de penal, CPP, CPC, constitucional, administrativo, civil e legislação especial, conferindo todos os pontos do edital."]
+];
+
+/* ===== Estado / localStorage ===== */
+const KEY = "tjsp90_painel_v2";
+const EXAM = new Date(2027, 2, 14);
+let S = load();
+let filter = "all";
+const openSet = new Set();
+
+function load(){
+  try{
+    const r = JSON.parse(localStorage.getItem(KEY));
+    if(r && typeof r === "object" && r.b) return r;
+  }catch(e){}
+  return {v:2, start:"", theme:"auto", b:{}, updated:null};
+}
+function save(){
+  S.updated = new Date().toISOString();
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){ toast("⚠️ Não foi possível salvar neste navegador"); }
+  showLastSave();
+}
+/* Cada bloco: d=concluído, r1/r2=revisões, q=questões feitas, a=acertos, m=minutos estudados, n=observações */
+const blankB = () => ({d:false, r1:false, r2:false, q:"", a:"", m:"", n:""});
+function get(n,k){ return Object.assign(blankB(), S.b[n+"-"+k]); }
+function set(n,k,field,val){
+  const id = n+"-"+k;
+  const o = Object.assign(blankB(), S.b[id]); o[field] = val;
+  if(!o.d && !o.r1 && !o.r2 && !o.n && o.q==="" && o.a==="" && o.m==="") delete S.b[id]; else S.b[id] = o;
+}
+const num = v => { const x = parseInt(v,10); return isNaN(x) || x < 0 ? 0 : x; };
+function perf(b){ const q = num(b.q), a = Math.min(num(b.a), q); return {q, a, m:num(b.m)}; }
+const pct = (a,q) => q ? (Math.floor(a/q*1000)/10).toString().replace(".", ",") + "%" : "–";
+/* Faixas: Bom ≥ 85% · Atenção 70–84,9% · Ruim < 70% */
+function level(a,q){ if(!q) return null; const r = a/q*100; return r >= 85 ? "good" : r >= 70 ? "warn" : "bad"; }
+const LVL_LBL = {good:"Bom", warn:"Atenção", bad:"Ruim"};
+function blockLevel(b){ const p = perf(b); if(p.q) return level(p.a, p.q); return b.d ? "noq" : null; }
+function badge(b, short){
+  const p = perf(b), lv = blockLevel(b);
+  if(!lv) return "";
+  if(lv === "noq") return `<em class="pb noq">${short ? "⚠️" : "⚠️ sem questões"}</em>`;
+  return `<em class="pb ${lv}">${short ? "" : LVL_LBL[lv] + " · "}${pct(p.a, p.q)}</em>`;
+}
+
+/* ===== Datas ===== */
+function parseISO(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); }
+function addDays(dt,n){ const x = new Date(dt); x.setDate(x.getDate()+n); return x; }
+function today0(){ const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+function fmt(dt){ return String(dt.getDate()).padStart(2,"0")+"/"+String(dt.getMonth()+1).padStart(2,"0"); }
+function dayDate(n){ return S.start ? addDays(parseISO(S.start), n-1) : null; }
+function todayN(){
+  if(!S.start) return null;
+  const diff = Math.round((today0() - parseISO(S.start)) / 864e5) + 1;
+  return (diff >= 1 && diff <= 90) ? diff : null;
+}
+
+/* ===== Revisões ===== */
+function revInfo(n,k,which){ // which 1|2
+  const s = get(n,k), dd = dayDate(n);
+  if(!dd) return {date:null, late:false};
+  const due = addDays(dd, which===1 ? 15 : 30);
+  const checked = which===1 ? s.r1 : s.r2;
+  return {date:due, late: s.d && !checked && due <= today0()};
+}
+function hasRev(code){ return !NO_REV.includes(code); }
+function blockCode(n,k){ return D[n-1][k===1?0:2]; }
+function dayLate(n){
+  let c = 0;
+  for(const k of [1,2]) if(hasRev(blockCode(n,k))) for(const w of [1,2]) if(revInfo(n,k,w).late) c++;
+  return c;
+}
+
+/* ===== Render ===== */
+const $ = id => document.getElementById(id);
+const list = $("list");
+
+function headHTML(n){
+  const [c1,,c2] = D[n-1], b1 = get(n,1), b2 = get(n,2);
+  const dt = dayDate(n), tn = todayN(), late = dayLate(n);
+  const hasNote = b1.n || b2.n;
+  const meta = [];
+  if(n === tn) meta.push('<span class="t">● HOJE</span>');
+  if(late) meta.push(`<span class="l">⏰ ${late} revisão${late>1?"ões":""} vencida${late>1?"s":""}</span>`);
+  const p1 = perf(b1), p2 = perf(b2), dq = p1.q + p2.q, da = p1.a + p2.a;
+  if(dq) meta.push(`<span>🎯 ${da}/${dq} (${pct(da,dq)})</span>`);
+  if(hasNote) meta.push("<span>📝 notas</span>");
+  return `
+    <div class="dn"><b>${n}</b><span>${dt ? fmt(dt) : "Dia"}</span></div>
+    <div class="chm">
+      <div class="chips">
+        <span class="chip" style="--c:${SUBJ[c1][2]}"><span class="${b1.d?"ok":""}">${SUBJ[c1][1]}</span>${badge(b1,true)}</span>
+        <span class="chip" style="--c:${SUBJ[c2][2]}"><span class="${b2.d?"ok":""}">${SUBJ[c2][1]}</span>${badge(b2,true)}</span>
+      </div>
+      ${meta.length ? `<div class="meta">${meta.join("")}</div>` : ""}
+    </div>
+    <div class="st">
+      <div class="dots"><i class="${b1.d?"on":""}"></i><i class="${b2.d?"on":""}"></i></div>
+      <span class="car">▼</span>
+    </div>`;
+}
+
+function bodyHTML(n){
+  let h = "";
+  for(const k of [1,2]){
+    const code = blockCode(n,k), txt = D[n-1][k===1?1:3], s = get(n,k), sj = SUBJ[code];
+    let revs = "";
+    if(hasRev(code)){
+      for(const w of [1,2]){
+        const ri = revInfo(n,k,w), on = w===1 ? s.r1 : s.r2;
+        const cls = on ? "done" : (ri.late ? "late" : "");
+        revs += `<label class="ck ${cls}"><input type="checkbox" data-f="r${w}" ${on?"checked":""}>Rev. ${w}${ri.date?` <small>${fmt(ri.date)}</small>`:` <small>+${w===1?15:30}d</small>`}</label>`;
+      }
+    }
+    h += `
+    <section class="blk ${blockLevel(s)?"lv-"+blockLevel(s):""} ${blockMatch(n,k)?"":"dim"}" data-k="${k}" style="--c:${sj[2]}">
+      <div class="bh"><span class="bn">Bloco ${k}</span><span class="bs">${sj[0]}</span><span class="bbadge">${badge(s,false)}</span></div>
+      <p class="bt">${txt}</p>
+      <p class="ba">Atividade: questões no estilo Vunesp.</p>
+      <div class="row">
+        <label class="ck main ${s.d?"done":""}"><input type="checkbox" data-f="d" ${s.d?"checked":""}>${s.d?"Concluído":"Marcar concluído"}</label>
+        ${revs}
+      </div>
+      <div class="perf">
+        <label>Questões feitas<input type="number" inputmode="numeric" min="0" step="1" data-f="q" value="${esc(s.q)}" placeholder="0"></label>
+        <label>Acertadas<input type="number" inputmode="numeric" min="0" step="1" data-f="a" class="${num(s.a)>num(s.q)?"bad":""}" value="${esc(s.a)}" placeholder="0"></label>
+        <label>Minutos<input type="number" inputmode="numeric" min="0" step="5" data-f="m" value="${esc(s.m)}" placeholder="0"></label>
+      </div>
+      <div class="prate">${rateHTML(s)}</div>
+      <label class="nlbl">Observações</label>
+      <textarea class="note" rows="2" data-f="n" placeholder="Ex.: atentar para o prazo do art. 5º"></textarea>
+      <div class="saved"></div>
+    </section>`;
+  }
+  if(blockCode(n,1) === "REV"){
+    h += `<div class="tip">✍️ Opcional (guia da discursiva): responda 1 questão discursiva sobre um tema jurídico da semana — problema, fundamento legal e conclusão direta.</div>`;
+  }
+  return h;
+}
+
+function esc(v){ return String(v ?? "").replace(/[&"<>]/g, c => ({"&":"&amp;",'"':"&quot;","<":"&lt;",">":"&gt;"}[c])); }
+function rateHTML(s){
+  const q = num(s.q), a = num(s.a);
+  if(a > q) return `<span class="w">⚠️ Acertos maiores que questões feitas — confira os números.</span>`;
+  if(!q) return s.d
+    ? `<div class="noqmsg">⚠️ Bloco concluído sem questões registradas — anote feitas e acertadas para medir o aproveitamento.</div>`
+    : "Preencha as questões para ver a taxa de acerto do bloco.";
+  const lv = level(a,q);
+  const tip = {good:"meta atingida", warn:"revise os erros antes da Rev. 1", bad:"refaça a teoria e as questões erradas"}[lv];
+  return `Acerto: <b>${pct(a,q)}</b> · ${q - a} erro${q-a===1?"":"s"} · ${tip}`;
+}
+function refreshBlock(sec, n, k){
+  const s = get(n,k), lv = blockLevel(s);
+  sec.classList.remove("lv-good","lv-warn","lv-bad","lv-noq");
+  if(lv) sec.classList.add("lv-"+lv);
+  sec.querySelector(".bbadge").innerHTML = badge(s,false);
+  sec.querySelector(".prate").innerHTML = rateHTML(s);
+  sec.querySelector('[data-f="a"]').classList.toggle("bad", num(s.a) > num(s.q));
+}
+
+function fillNotes(card, n){
+  card.querySelectorAll(".blk").forEach(sec => {
+    const k = +sec.dataset.k;
+    sec.querySelector("textarea").value = get(n,k).n || "";
+  });
+}
+
+function makeCard(n){
+  const art = document.createElement("article");
+  art.className = "card";
+  art.id = "d"+n;
+  art.dataset.n = n;
+  art.innerHTML = `<button class="ch" type="button" aria-expanded="false"></button><div class="cb"></div>`;
+  refreshCard(art, true);
+  return art;
+}
+
+function refreshCard(card, withBody){
+  const n = +card.dataset.n, b1 = get(n,1), b2 = get(n,2);
+  card.querySelector(".ch").innerHTML = headHTML(n);
+  card.classList.toggle("today", n === todayN());
+  card.classList.toggle("full", b1.d && b2.d);
+  const isOpen = openSet.has(n);
+  card.classList.toggle("open", isOpen);
+  card.querySelector(".ch").setAttribute("aria-expanded", isOpen);
+  if(withBody){
+    const cb = card.querySelector(".cb");
+    if(isOpen){ cb.innerHTML = bodyHTML(n); fillNotes(card, n); }
+    else cb.innerHTML = "";
+  }
+}
+
+/* Filtros por bloco: um dia aparece se pelo menos um bloco atende matéria + filtro */
+let subj = "";
+function blockMatch(n,k){
+  const code = blockCode(n,k);
+  if(subj && code !== subj) return false;
+  const b = get(n,k), lv = blockLevel(b);
+  switch(filter){
+    case "pend": return !b.d;
+    case "done": return b.d;
+    case "bad": case "warn": case "good": case "noq": return lv === filter;
+    case "weak": return lv === "bad" || lv === "warn";
+    case "rev": return hasRev(code) && (revInfo(n,k,1).late || revInfo(n,k,2).late);
+    case "notes": return !!b.n;
+    default: return true;
+  }
+}
+function matches(n){ return blockMatch(n,1) || blockMatch(n,2); }
+
+function renderList(){
+  const frag = document.createDocumentFragment();
+  let count = 0;
+  for(let n=1; n<=90; n++){
+    if(!matches(n)) continue;
+    frag.appendChild(makeCard(n)); count++;
+  }
+  list.innerHTML = "";
+  if(!count){
+    const msg = {pend:"Nenhum dia pendente. 🎉", done:"Nenhum dia concluído ainda.", rev:S.start?"Nenhuma revisão vencida. 👏":"Defina a data de início nas configurações para acompanhar as revisões.", notes:"Nenhuma anotação ainda.", bad:"Nenhum bloco com desempenho Ruim. 👏", warn:"Nenhum bloco em Atenção.", weak:"Nenhum bloco Ruim ou em Atenção. 👏", good:"Nenhum bloco com desempenho Bom ainda.", noq:"Nenhum bloco concluído sem questões. 👍"}[filter] || "Nada encontrado para esta matéria.";
+    list.innerHTML = `<div class="empty">${msg}</div>`;
+  } else list.appendChild(frag);
+}
+
+function updateStats(){
+  let blocks = 0, days = 0, late = 0, tq = 0, ta = 0, tm = 0, noq = 0;
+  const bySub = {};
+  for(let n=1; n<=90; n++){
+    const b1 = get(n,1), b2 = get(n,2);
+    blocks += b1.d + b2.d; if(b1.d && b2.d) days++;
+    late += dayLate(n);
+    [b1,b2].forEach((b,i) => {
+      const p = perf(b); tq += p.q; ta += p.a; tm += p.m;
+      if(b.d && !p.q) noq++;
+      const c = blockCode(n,i+1);
+      const o = bySub[c] || (bySub[c] = {q:0,a:0,done:0,tot:0,weak:0});
+      o.q += p.q; o.a += p.a; o.tot++; if(b.d) o.done++;
+      const lv = blockLevel(b); if(lv === "bad" || lv === "warn") o.weak++;
+    });
+  }
+  $("sNoQ").textContent = noq || "";
+  const gl = level(ta, tq);
+  $("sPct").className = "lvl " + (gl || "");
+  renderPace(blocks);
+  renderSubjects(bySub);
+  $("sBlocks").textContent = blocks + "/180";
+  $("sDays").textContent = days + "/90";
+  $("sRev").textContent = late || "";
+  const h = tm / 60;
+  $("sHours").textContent = (h % 1 === 0 ? h : h.toFixed(1).replace(".", ",")) + " h";
+  $("sQ").textContent = tq.toLocaleString("pt-BR");
+  $("sA").textContent = ta.toLocaleString("pt-BR");
+  $("sPct").textContent = pct(ta, tq);
+  $("pBar").style.width = (blocks/180*100).toFixed(1) + "%";
+  const left = Math.ceil((EXAM - today0()) / 864e5);
+  $("cdDays").textContent = left > 0 ? left : "0";
+}
+
+/* ===== Ritmo do cronograma ===== */
+function renderPace(blocks){
+  const tag = $("paceTag"), note = $("paceNote"), done = $("paceDone"), mark = $("paceMark");
+  done.style.width = (blocks/180*100) + "%";
+  const daysToExam = Math.ceil((EXAM - today0()) / 864e5);
+  if(!S.start){
+    tag.className = "tag"; tag.textContent = "sem data de início";
+    mark.style.display = "none";
+    const left = 180 - blocks, avail = Math.max(daysToExam - 1, 1);
+    note.innerHTML = `Defina o Dia 1 nas configurações. Até a prova: ${daysToExam} dias → para cobrir os ${left} blocos restantes antes de 14/03, seriam ~${(left/avail).toFixed(1).replace(".",",")} blocos/dia.`;
+    return;
+  }
+  const start = parseISO(S.start);
+  const elapsed = Math.round((today0() - start) / 864e5);       // dias já passados antes de hoje
+  const expDays = Math.max(0, Math.min(90, elapsed));            // dias que já deveriam estar feitos
+  const expBlocks = expDays * 2;
+  mark.style.display = ""; mark.style.left = `calc(${expBlocks/180*100}% - 1px)`;
+  const diff = blocks - expBlocks;
+  const end = addDays(start, 89);
+  const slack = Math.round((EXAM - end) / 864e5) - 1;            // dias livres entre o Dia 90 e a véspera da prova
+  let cls, txt;
+  if(elapsed < 0){ cls = ""; txt = `começa em ${-elapsed} dia${elapsed===-1?"":"s"}`; }
+  else if(diff >= 0){ cls = "good"; txt = diff > 0 ? `adiantada ${diff} bloco${diff>1?"s":""}` : "em dia"; }
+  else if(diff >= -2){ cls = "warn"; txt = `atrasada ${-diff} bloco${diff<-1?"s":""}`; }
+  else { cls = "bad"; txt = `atrasada ${-diff} blocos (~${Math.ceil(-diff/2)} dia${-diff>2?"s":""})`; }
+  tag.className = "tag " + cls; tag.textContent = txt;
+  const left = 180 - blocks;
+  const daysLeftPlan = Math.max(90 - expDays, 0);
+  const daysLeftExam = Math.max(daysToExam - 1, 0);
+  const need = daysLeftExam ? (left / daysLeftExam).toFixed(1).replace(".",",") : "–";
+  let msg = `Feitos <b>${blocks}</b> de 180 blocos · esperado até ontem: <b>${expBlocks}</b>. `;
+  msg += `Dia 90 em ${fmt(end)}/${end.getFullYear()}`;
+  msg += slack >= 0 ? ` (${slack} dia${slack===1?"":"s"} de folga antes da prova). ` : ` — <b>depois da prova!</b> Ajuste a data de início. `;
+  if(left && daysLeftExam) msg += `Para fechar o edital até 13/03: ~${need} blocos/dia.`;
+  note.innerHTML = msg;
+}
+
+/* ===== Desempenho por matéria ===== */
+const REAL = Object.keys(SUBJ).filter(c => !NO_REV.includes(c));
+function renderSubjects(bySub){
+  $("subjList").innerHTML = REAL.filter(c => bySub[c]).map(c => {
+    const o = bySub[c], lv = level(o.a, o.q);
+    const b = lv ? `<em class="pb ${lv}">${LVL_LBL[lv]} · ${pct(o.a,o.q)}</em>` : `<em class="pb" style="color:var(--muted)">sem questões</em>`;
+    return `<button class="srow" type="button" data-s="${c}" style="--c:${SUBJ[c][2]}">
+      <span class="sn">${SUBJ[c][0]}</span>${b}
+      <span class="sd">${o.done}/${o.tot} blocos · ${o.a}/${o.q} acertos${o.weak?` · ${o.weak} bloco${o.weak>1?"s":""} p/ reforçar`:""}</span>
+    </button>`;
+  }).join("");
+}
+$("subjSel").innerHTML += REAL.map(c => `<option value="${c}">${SUBJ[c][0]}</option>`).join("");
+$("subjSel").addEventListener("change", e => { subj = e.target.value; renderList(); });
+$("subjList").addEventListener("click", e => {
+  const r = e.target.closest(".srow"); if(!r) return;
+  subj = r.dataset.s; $("subjSel").value = subj;
+  renderList();
+  window.scrollTo({top: $("list").getBoundingClientRect().top + scrollY - document.querySelector(".tools").offsetHeight - 8, behavior:"smooth"});
+});
+
+function showLastSave(){
+  if(!S.updated){ $("lastSave").textContent = "Ainda não salvo."; return; }
+  const d = new Date(S.updated);
+  $("lastSave").textContent = "Último salvamento: " + d.toLocaleString("pt-BR");
+}
+
+/* ===== Eventos dos cards ===== */
+list.addEventListener("click", e => {
+  const head = e.target.closest(".ch");
+  if(head){
+    const card = head.parentElement, n = +card.dataset.n;
+    openSet.has(n) ? openSet.delete(n) : openSet.add(n);
+    refreshCard(card, true);
+    return;
+  }
+});
+
+list.addEventListener("change", e => {
+  const inp = e.target;
+  if(inp.type !== "checkbox") return;
+  const card = inp.closest(".card"), sec = inp.closest(".blk");
+  const n = +card.dataset.n, k = +sec.dataset.k;
+  set(n, k, inp.dataset.f, inp.checked);
+  save();
+  refreshCard(card, true);
+  updateStats();
+  if(inp.dataset.f === "d" && inp.checked && get(n,1).d && get(n,2).d) toast(`Dia ${n} concluído! 💪`);
+});
+
+let noteTimer = {};
+list.addEventListener("input", e => {
+  const el = e.target, f = el.dataset.f;
+  if(!["n","q","a","m"].includes(f)) return;
+  const card = el.closest(".card"), sec = el.closest(".blk");
+  const n = +card.dataset.n, k = +sec.dataset.k, key = n+"-"+k;
+  let val = el.value;
+  if(f !== "n") val = val === "" ? "" : String(num(val));
+  set(n, k, f, val);
+  if(f !== "n"){ refreshBlock(sec, n, k); updateStats(); }
+  const flag = sec.querySelector(".saved");
+  flag.textContent = "Salvando…";
+  clearTimeout(noteTimer[key]);
+  noteTimer[key] = setTimeout(() => {
+    save();
+    flag.textContent = "✓ Salvo";
+    card.querySelector(".ch").innerHTML = headHTML(n);
+    setTimeout(() => { if(flag.textContent === "✓ Salvo") flag.textContent = ""; }, 1500);
+  }, 400);
+});
+
+/* ===== Filtros e navegação ===== */
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest(".fbtn"); if(!b) return;
+  document.querySelectorAll(".fbtn").forEach(x => x.classList.toggle("on", x === b));
+  filter = b.dataset.f;
+  renderList();
+});
+
+function goTo(n){
+  if(filter !== "all"){
+    filter = "all";
+    document.querySelectorAll(".fbtn").forEach(x => x.classList.toggle("on", x.dataset.f === "all"));
+    renderList();
+  }
+  openSet.add(n);
+  const card = $("d"+n);
+  refreshCard(card, true);
+  const y = card.getBoundingClientRect().top + window.scrollY - document.querySelector(".tools").offsetHeight - 8;
+  window.scrollTo({top:y, behavior:"smooth"});
+}
+$("btnGo").onclick = () => {
+  for(let n=1; n<=90; n++) if(!(get(n,1).d && get(n,2).d)) return goTo(n);
+  toast("Todos os 90 dias concluídos! 🏆");
+};
+$("btnToday").onclick = () => {
+  const n = todayN();
+  if(!S.start){ $("cfg").open = true; $("startDate").focus(); return toast("Defina a data de início (Dia 1)"); }
+  if(!n) return toast("Hoje está fora do período de 90 dias");
+  goTo(n);
+};
+$("btnCollapse").onclick = () => {
+  openSet.clear();
+  document.querySelectorAll(".card").forEach(c => refreshCard(c, true));
+  window.scrollTo({top:0, behavior:"smooth"});
+};
+
+/* ===== Configurações ===== */
+$("startDate").value = S.start || "";
+$("startDate").addEventListener("change", e => {
+  S.start = e.target.value || ""; save(); renderList(); updateStats();
+  toast(S.start ? "Data de início salva" : "Data de início removida");
+});
+
+const THEMES = ["auto","light","dark"], THEME_LBL = {auto:"automático", light:"claro", dark:"escuro"};
+function applyTheme(){
+  const t = S.theme || "auto";
+  if(t === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", t);
+  $("btnTheme").textContent = "🌓 Tema: " + THEME_LBL[t];
+}
+$("btnTheme").onclick = () => {
+  S.theme = THEMES[(THEMES.indexOf(S.theme || "auto") + 1) % 3];
+  applyTheme(); save();
+};
+
+/* ===== Backup ===== */
+function backupData(){ return JSON.stringify({app:"tjsp90", v:2, exported:new Date().toISOString(), ...S}, null, 2); }
+$("btnExport").onclick = () => {
+  try{
+    const blob = new Blob([backupData()], {type:"application/json"});
+    const a = document.createElement("a");
+    const d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = `backup-tjsp90-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast("Backup exportado");
+  }catch(e){ toast("Não deu para baixar — use “Copiar backup”"); }
+};
+$("btnCopy").onclick = async () => {
+  try{ await navigator.clipboard.writeText(backupData()); toast("Backup copiado — cole em um bloco de notas"); }
+  catch(e){ prompt("Copie o texto do backup:", backupData()); }
+};
+function applyBackup(txt){
+  let o;
+  try{ o = JSON.parse(txt); }catch(e){ return toast("Arquivo inválido"); }
+  if(!o || typeof o.b !== "object") return toast("Backup não reconhecido");
+  if(!confirm("Substituir o progresso atual pelo backup?")) return;
+  S = {v:2, start:o.start || "", theme:o.theme || "auto", b:o.b, updated:null};
+  save(); $("startDate").value = S.start; applyTheme(); openSet.clear(); renderList(); updateStats();
+  toast("Backup restaurado ✓");
+}
+$("btnImport").onclick = () => $("fileIn").click();
+$("fileIn").addEventListener("change", e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => applyBackup(r.result);
+  r.readAsText(f);
+  e.target.value = "";
+});
+$("btnPaste").onclick = () => {
+  const t = prompt("Cole aqui o texto do backup (JSON):");
+  if(t) applyBackup(t);
+};
+$("btnReset").onclick = () => {
+  if(!confirm("Apagar todo o progresso, revisões e anotações? Faça um backup antes.")) return;
+  if(!confirm("Tem certeza? Essa ação não pode ser desfeita.")) return;
+  S = {v:2, start:S.start, theme:S.theme, b:{}, updated:null};
+  save(); openSet.clear(); renderList(); updateStats(); toast("Progresso zerado");
+};
+
+/* ===== Toast ===== */
+let tt;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ===== PWA: manifesto e ícones gerados no próprio arquivo ===== */
+function drawIcon(size){
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const x = c.getContext("2d"), u = size/100;
+  x.fillStyle = "#0f1b33"; x.fillRect(0,0,size,size);              // fundo (seguro p/ ícone "maskable")
+  x.fillStyle = "#5b9dff"; x.beginPath(); x.moveTo(50*u,20*u); x.lineTo(24*u,33*u); x.lineTo(76*u,33*u); x.closePath(); x.fill();
+  x.fillStyle = "#ffffff"; [30,46,62].forEach(px => x.fillRect(px*u, 38*u, 8*u, 28*u));
+  x.fillStyle = "#3cc48d"; x.fillRect(22*u, 70*u, 56*u, 7*u);
+  return c.toDataURL("image/png");
+}
+function setupPWA(){
+  try{
+    const i192 = drawIcon(192), i512 = drawIcon(512);
+    $("appleIcon").href = drawIcon(180);
+    const here = location.href.split("#")[0];
+    const manifest = {
+      name: "Painel TJSP 90 Dias", short_name: "TJSP 90",
+      description: "Cronograma de 90 dias – Oficial de Justiça TJSP",
+      start_url: here, scope: here.replace(/[^/]*$/, ""), id: "tjsp90",
+      display: "standalone", orientation: "portrait",
+      background_color: "#0f1b33", theme_color: "#0f1b33", lang: "pt-BR",
+      icons: [
+        {src:i192, sizes:"192x192", type:"image/png", purpose:"any"},
+        {src:i512, sizes:"512x512", type:"image/png", purpose:"any"},
+        {src:i512, sizes:"512x512", type:"image/png", purpose:"maskable"}
+      ]
+    };
+    $("manifestLink").href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:"application/manifest+json"}));
+  }catch(e){}
+  // Service worker opcional: só é usado se existir um "sw.js" na mesma pasta do site (hospedagem HTTPS).
+  if("serviceWorker" in navigator && location.protocol === "https:"){
+    fetch("sw.js", {method:"HEAD"}).then(r => { if(r.ok) navigator.serviceWorker.register("sw.js"); }).catch(()=>{});
+  }
+}
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("btnInstall").textContent = "📲 Instalar app agora"; });
+window.addEventListener("appinstalled", () => { deferredPrompt = null; toast("App instalado ✓"); $("installBox").hidden = true; });
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+$("btnInstall").onclick = async () => {
+  const box = $("installBox");
+  if(standalone()){ box.hidden = false; box.innerHTML = "<b>Você já está usando o painel como app.</b>"; return; }
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{ await deferredPrompt.userChoice; }catch(e){}
+    deferredPrompt = null; return;
+  }
+  box.hidden = false;
+  if(location.protocol === "file:" || location.protocol === "content:"){
+    box.innerHTML = "<b>Arquivo aberto direto do celular.</b> O Chrome só instala apps de páginas em <b>https://</b>. Coloque este arquivo num endereço https (ex.: GitHub Pages ou Netlify Drop) e abra por lá; aí o menu ⋮ mostra <b>Instalar app</b>. Enquanto isso, você pode usar ⋮ → <b>Adicionar à tela inicial</b>, se aparecer.";
+  } else {
+    box.innerHTML = "No Chrome do Android, toque em <b>⋮</b> (canto superior direito) → <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.<br>No iPhone (Safari): <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>.";
+  }
+};
+
+/* ===== Início ===== */
+setupPWA();
+applyTheme();
+renderList();
+updateStats();
+showLastSave();
+</script>
+</body>
+</html>
